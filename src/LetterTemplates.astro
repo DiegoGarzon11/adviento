@@ -1,0 +1,42 @@
+---
+import { letters } from "./letters";
+---
+
+{
+  letters.map((letter) => (
+    <template id={`letter-${letter.day}`}>
+      <span class="letter-date">
+        {letter.day} de diciembre{letter.tag ? ` · ${letter.tag}` : ""}
+      </span>
+      <h2 class="letter-heading">{letter.heading}</h2>
+      <hr class="letter-rule" />
+      <p class="letter-copy">{letter.copy}</p>
+
+      {letter.playlist && (
+        <div class="playlist" aria-label="Playlist para ella">
+          {letter.playlist.map((song) => (
+            <div class="playlist__song">
+              <span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="m8 5 11 7-11 7V5Z" />
+                </svg>
+              </span>
+              {song}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {letter.mission && (
+        <div class="mission-card">
+          <span class="mission-card__label">
+            {letter.mission.emoji} {letter.mission.label}
+          </span>
+          <p>{letter.mission.text}</p>
+        </div>
+      )}
+
+      <p class="letter-signoff">{letter.signoff}</p>
+    </template>
+  ))
+}

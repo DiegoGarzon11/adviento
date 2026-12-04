@@ -1,0 +1,577 @@
+---
+import '../styles/global.css';
+
+import AdventCards from '../adventCards.astro';
+---
+
+<!doctype html>
+<html lang='es'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta
+			name='viewport'
+			content='width=device-width, initial-scale=1.0'
+		/>
+		<meta
+			name='theme-color'
+			content='#521e36'
+		/>
+		<meta
+			name='description'
+			content='Un calendario de Adviento creado sólo para ella.'
+		/>
+		<title>Diciembre, mi lugar favorito</title>
+	</head>
+	<body>
+		<main
+			class='page-shell pb-12 sm:pb-16'
+			id='calendar-page'>
+			<div
+				class='intro-cover'
+				id='intro-cover'
+				aria-label='Una carta para ti'>
+				<button
+					class='intro-skip'
+					id='intro-skip'
+					type='button'>
+					Abrir ahora
+				</button>
+				<span
+					class='intro-portal'
+					id='intro-portal'
+					aria-hidden='true'></span>
+				<button
+					class='intro-envelope'
+					id='intro-envelope'
+					type='button'
+					aria-label='Abrir la carta y descubrir el calendario'
+					aria-describedby='intro-instruction'>
+					<span class='intro-envelope__flap'></span>
+					<span class='intro-seal'>
+						<svg
+							viewBox='0 0 24 24'
+							fill='none'
+							aria-hidden='true'>
+							<path
+								d='M12 19S4 14.2 4 8.6C4 5.8 6 4 8.5 4c1.7 0 3 1 3.5 2.2C12.5 5 13.8 4 15.5 4 18 4 20 5.8 20 8.6 20 14.2 12 19 12 19Z'
+								stroke='currentColor'
+								stroke-width='1.5'
+							/>
+						</svg>
+					</span>
+				</button>
+				<div
+					class='intro-scroll-cue'
+					id='intro-scroll-cue'
+					aria-hidden='true'>
+					<span>Desliza para romper el sello</span>
+					<span class='intro-scroll-track'>
+						<span class='intro-scroll-progress'></span>
+					</span>
+				</div>
+				<p
+					class='intro-copy'
+					id='intro-instruction'>
+					Hay una carta esperándote, mi amor.
+				</p>
+			</div>
+
+			<section class='relative mx-auto max-w-4xl px-5 pb-9 pt-16 text-center sm:px-8 sm:pb-14 sm:pt-24'>
+				<span
+					class='hero-ring'
+					aria-hidden='true'></span>
+				<span
+					class='sparkle'
+					aria-hidden='true'></span>
+				<span
+					class='sparkle'
+					aria-hidden='true'></span>
+				<span
+					class='sparkle'
+					aria-hidden='true'></span>
+				<div
+					class='hero-monogram'
+					aria-hidden='true'>
+					<svg
+						viewBox='0 0 24 24'
+						fill='none'>
+						<path
+							d='M12 19S4 14.2 4 8.6C4 5.8 6 4 8.5 4c1.7 0 3 1 3.5 2.2C12.5 5 13.8 4 15.5 4 18 4 20 5.8 20 8.6 20 14.2 12 19 12 19Z'
+							stroke='currentColor'
+							stroke-width='1.45'
+						/>
+					</svg>
+				</div>
+				<p class='eyebrow hero-reveal'>Para ti, mi amor</p>
+				<h1 class='hero-reveal mx-auto mt-4 max-w-3xl font-display text-[clamp(3.6rem,12vw,7.8rem)] font-semibold leading-[0.75] tracking-[-0.065em] text-wine'>
+					Diciembre,
+					<br />
+					<em class='font-semibold'>mi lugar favorito</em>
+				</h1>
+				<p class='hero-reveal mx-auto mt-7 max-w-md text-sm leading-7 text-wine/70 sm:text-[0.95rem]'>
+					Guardé aquí 24 maneras pequeñas de recordarte que, incluso en los días más simples, siempre te elijo a ti.
+				</p>
+			</section>
+
+			<section
+				class='mx-auto max-w-6xl px-5 sm:px-8'
+				aria-labelledby='calendar-title'>
+				<div class='mx-auto max-w-xl text-center'>
+					<div class='hero-reveal mb-3 flex items-center justify-between gap-5 text-left'>
+						<div>
+							<p class='text-[0.62rem] font-bold uppercase tracking-[0.2em] text-wine/55'>Nuestro diciembre</p>
+							<h2
+								id='calendar-title'
+								class='mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-wine'>
+								Abre tu momento
+							</h2>
+						</div>
+						<span class='shrink-0 rounded-full border border-wine/15 bg-white/50 px-3 py-2 text-[0.6rem] font-bold tracking-[0.12em] text-wine/70'>
+							3 / 24
+						</span>
+					</div>
+					<div
+						class='progress-track hero-reveal'
+						aria-label='3 de 24 recuerdos revelados'>
+						<span class='progress-value'></span>
+					</div>
+					<p class='hero-reveal mt-3 text-xs leading-5 text-wine/60'>Hoy, 3 de diciembre, hay tres cartas que ya son tuyas.</p>
+				</div>
+
+				<div
+					class='calendar-grid mt-9 sm:mt-12 flex flex-col'
+					id='calendar-grid'
+					aria-live='polite'>
+					<AdventCards />
+				</div>
+				<p
+					class='calendar-message'
+					id='calendar-message'
+					role='status'></p>
+			</section>
+
+			<footer class='mt-16 text-center text-xs text-wine/55 sm:mt-20'>
+				Hecho con todo mi cariño para ti{' '}
+				<span
+					class='footer-heart'
+					aria-label='amor'>
+					♡
+				</span>
+			</footer>
+		</main>
+		<noscript>
+			<style>
+				.intro-cover {
+					display: none !important;
+				}
+			</style>
+		</noscript>
+
+		<template id='letter-1'>
+			<span class='letter-date'>1 de diciembre · una verdad sencilla</span>
+			<h2 class='letter-heading'>Mi secreto favorito</h2>
+			<hr class='letter-rule' />
+			<p class='letter-copy'>
+				Cuando te miro, el mundo baja un poco el volumen. No porque deje de importar, sino porque tú haces que todo encuentre su sitio. Ese es mi
+				secreto: contigo, hasta los días normales se sienten como algo que quiero guardar.
+			</p>
+			<p class='letter-signoff'>Siempre contigo.</p>
+		</template>
+
+		<template id='letter-2'>
+			<span class='letter-date'>2 de diciembre</span>
+			<h2 class='letter-heading'>Nuestra pequeña banda sonora</h2>
+			<hr class='letter-rule' />
+			<p class='letter-copy'>
+				Tres canciones para escucharlas pensando en nosotros. La última queda pendiente: será la que suene mientras hacemos otro recuerdo.
+			</p>
+			<div
+				class='playlist'
+				aria-label='Playlist para ella'>
+				<div class='playlist__song'>
+					<span>
+						<svg
+							viewBox='0 0 24 24'
+							fill='currentColor'>
+							<path d='m8 5 11 7-11 7V5Z' />
+						</svg>
+					</span>
+					Freeze
+				</div>
+				<div class='playlist__song'>
+					<span>
+						<svg
+							viewBox='0 0 24 24'
+							fill='currentColor'>
+							<path d='m8 5 11 7-11 7V5Z' />
+						</svg>
+					</span>{' '}
+					Te regalo flores
+				</div>
+				<div class='playlist__song'>
+					<span>
+						<svg
+							viewBox='0 0 24 24'
+							fill='currentColor'>
+							<path d='m8 5 11 7-11 7V5Z' />
+						</svg>
+					</span>{' '}
+					La que todavía no sabemos que será nuestra
+				</div>
+			</div>
+			<p class='letter-signoff'>Báilame una, cuando quieras.</p>
+		</template>
+
+		<template id='letter-3'>
+			<span class='letter-date'>3 de diciembre · sólo para hoy</span>
+			<h2 class='letter-heading'>Una misión para mi chica favorita</h2>
+			<hr class='letter-rule' />
+			<p class='letter-copy'>
+				Hoy tienes permiso oficial para dejar que te consienta. Yo pongo el plan, tú sólo trae esa sonrisa que hace que mi día sea mucho más
+				bonito.
+			</p>
+			<div class='mission-card'>
+				<span class='mission-card__label'>Vale por una cita contigo</span>
+				<p>Una noche a tu ritmo: algo rico, una canción y tiempo sólo para nosotros.</p>
+			</div>
+			<p class='letter-signoff'>Te espero, preciosa.</p>
+		</template>
+
+		<div
+			class='letter-modal'
+			id='letter-modal'
+			aria-hidden='true'
+			role='dialog'
+			aria-modal='true'
+			aria-labelledby='letter-title'>
+			<div
+				class='letter-modal__veil'
+				data-close-modal></div>
+			<article
+				class='letter-modal__paper'
+				id='letter-paper'>
+				<div
+					class='petal-layer'
+					id='petal-layer'
+					aria-hidden='true'></div>
+				<button
+					class='modal-close'
+					type='button'
+					data-close-modal
+					aria-label='Cerrar carta'>
+					<svg
+						viewBox='0 0 24 24'
+						fill='none'
+						aria-hidden='true'>
+						<path
+							d='m6 6 12 12M18 6 6 18'
+							stroke='currentColor'
+							stroke-width='1.7'
+							stroke-linecap='round'
+						/>
+					</svg>
+				</button>
+				<div id='letter-content'></div>
+			</article>
+		</div>
+
+		<script>
+			import { gsap } from 'gsap';
+			import { Flip } from 'gsap/Flip';
+			import { animate, stagger } from 'motion';
+
+			gsap.registerPlugin(Flip);
+
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const intro = document.querySelector('#intro-cover');
+			const introSkip = document.querySelector('#intro-skip');
+			const introEnvelope = document.querySelector('#intro-envelope');
+			const envelopeFlap = document.querySelector('.intro-envelope__flap');
+			const portal = document.querySelector('#intro-portal');
+			const introScrollCue = document.querySelector('#intro-scroll-cue');
+			const introScrollProgress = document.querySelector('.intro-scroll-progress');
+			const calendarPage = document.querySelector('#calendar-page');
+			const heroItems = document.querySelectorAll('.hero-reveal');
+			const gridCards = document.querySelectorAll('.advent-card');
+			const modal = document.querySelector('#letter-modal');
+			const paper = document.querySelector('#letter-paper');
+			const content = document.querySelector('#letter-content');
+			const petals = document.querySelector('#petal-layer');
+			const calendarMessage = document.querySelector('#calendar-message');
+			let lastTrigger = null;
+			let introOpening = false;
+			let scrollProgress = 0;
+			let calendarHasAnimated = false;
+			let envelopeFloat = null;
+
+			const calendarYear = 2026;
+			const now = new Date();
+
+			const canOpen = (card) => {
+				const unlockDate = card.dataset.unlockDate;
+				if (!unlockDate) return false;
+				return now >= new Date(`${unlockDate}T00:00:00`);
+			};
+
+			const genericLetter = (day) => `
+        <span class="letter-date">${day} de diciembre · un nuevo capítulo</span>
+        <h2 class="letter-heading">Un detalle que guardé para ti</h2>
+        <hr class="letter-rule" />
+        <p class="letter-copy">Hoy también hay una pequeña prueba de lo mucho que me gustas: un momento pensado para que sonrías y para que sigamos llenando diciembre de nosotros.</p>
+        <p class="letter-signoff">Con amor, siempre.</p>
+      `;
+
+			const updateCardAvailability = () => {
+				gridCards.forEach((card) => {
+					const available = canOpen(card);
+					const day = Number(card.dataset.day);
+					const status = card.querySelector('.card-status');
+					card.disabled = !available;
+					card.classList.toggle('advent-card--unlocked', available);
+					card.classList.toggle(
+						'advent-card--today',
+						available && day === now.getDate() && now.getMonth() === 11 && now.getFullYear() === calendarYear
+					);
+					card.setAttribute('aria-label', available ? `Abrir carta del día ${day}` : `Día ${day} bloqueado hasta el ${day} de diciembre`);
+					card.title = available ? `Abrir carta del día ${day}` : `Disponible el ${day} de diciembre`;
+					if (status) status.textContent = available ? (card.classList.contains('advent-card--today') ? 'Hoy' : 'Abrir') : 'Bloqueado';
+				});
+			};
+
+			const completeIntro = () => {
+				if (!intro || !calendarPage) return;
+				intro.hidden = true;
+				document.body.style.overflow = '';
+				gsap.set(calendarPage, { clearProps: 'opacity,filter,transform' });
+			};
+
+			const openPortal = () => {
+				if (!intro || intro.hidden || introOpening) return;
+				introOpening = true;
+				intro.classList.add('is-opening');
+				envelopeFloat?.kill();
+
+				if (reduceMotion) {
+					gsap.set(calendarPage, { opacity: 1, scale: 1, filter: 'blur(0px)' });
+					animatePage();
+					completeIntro();
+					return;
+				}
+
+				gsap
+					.timeline({ onComplete: completeIntro })
+					.to(introScrollCue, { autoAlpha: 0, y: 12, duration: 0.26, ease: 'power2.in' }, 0)
+					.to('.intro-copy', { autoAlpha: 0, y: 10, duration: 0.24, ease: 'power2.in' }, 0)
+					.to(envelopeFlap, { rotationX: -180, duration: 0.5, ease: 'power2.inOut' }, 0.08)
+					.to('.intro-seal', { scale: 0, rotation: 75, duration: 0.3, ease: 'back.in(2.4)' }, 0.1)
+					.to(introEnvelope, { scale: 0.78, y: -28, rotation: -5, autoAlpha: 0, duration: 0.58, ease: 'power3.in' }, 0.26)
+					.set(portal, { autoAlpha: 1, scale: 0.06, transformOrigin: '50% 50%' }, 0.27)
+					.to(portal, { scale: 11, duration: 1.18, ease: 'power4.in' }, 0.34)
+					.to(intro, { backgroundColor: '#fff9f4', duration: 0.38, ease: 'power2.in' }, 0.74)
+					.call(animatePage, [], 0.78)
+					.to(calendarPage, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' }, 0.8)
+					.to(intro, { autoAlpha: 0, duration: 0.36, ease: 'power2.in' }, 1.22);
+			};
+
+			const advanceIntroScroll = (amount) => {
+				if (!intro || intro.hidden || introOpening) return;
+				if (reduceMotion) {
+					openPortal();
+					return;
+				}
+
+				scrollProgress = Math.min(1, scrollProgress + Math.min(Math.max(amount, 0), 180) / 560);
+				gsap.to(introEnvelope, {
+					y: -scrollProgress * 34,
+					scale: 1 + scrollProgress * 0.055,
+					rotation: -scrollProgress * 1.8,
+					duration: 0.35,
+					ease: 'power2.out',
+					overwrite: 'auto',
+				});
+				gsap.to('.intro-seal', { scale: 1 + scrollProgress * 0.11, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+				gsap.to(introScrollProgress, { scaleX: scrollProgress, duration: 0.2, ease: 'power1.out', overwrite: 'auto' });
+				if (scrollProgress >= 0.82) openPortal();
+			};
+
+			const playIntro = () => {
+				if (!intro) return;
+				document.body.style.overflow = 'hidden';
+				if (reduceMotion) {
+					return;
+				}
+
+				gsap.set(introEnvelope, { y: 22, opacity: 0, rotate: -3 });
+				gsap.set('.intro-copy', { y: 12, opacity: 0 });
+				gsap.set(introScrollCue, { y: 8, opacity: 0 });
+				gsap.set(introScrollProgress, { scaleX: 0, transformOrigin: 'left center' });
+				gsap
+					.timeline()
+					.to(introEnvelope, { y: 0, opacity: 1, rotate: 0, duration: 1.1, ease: 'power3.out' })
+					.to('.intro-copy', { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out' }, '-=0.35')
+					.to(introScrollCue, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.35');
+				envelopeFloat = gsap.to(introEnvelope, { y: -9, duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.2 });
+			};
+
+			const animatePage = () => {
+				if (reduceMotion || calendarHasAnimated) return;
+				calendarHasAnimated = true;
+				animate(heroItems, { opacity: [0, 1], y: [18, 0] }, { delay: stagger(0.09, { start: 0.15 }), duration: 0.68, easing: [0.16, 1, 0.3, 1] });
+				gsap.from(gridCards, {
+					opacity: 0,
+					y: 34,
+					scale: 0.96,
+					duration: 0.7,
+					stagger: { each: 0.045, from: 'start' },
+					ease: 'power3.out',
+					delay: 0.46,
+				});
+				gsap.to('.sparkle', { y: '+=8', duration: 2.4, repeat: -1, yoyo: true, stagger: 0.32, ease: 'sine.inOut' });
+			};
+
+			const makePetals = () => {
+				if (!petals || reduceMotion) return;
+				petals.replaceChildren();
+				const fragment = document.createDocumentFragment();
+				for (let index = 0; index < 18; index += 1) {
+					const petal = document.createElement('span');
+					petal.className = 'petal';
+					petal.style.left = `${8 + Math.random() * 84}%`;
+					petal.style.background = index % 3 === 0 ? '#e7b079' : index % 2 ? '#eba8bd' : '#f7dfe5';
+					fragment.appendChild(petal);
+				}
+				petals.appendChild(fragment);
+				gsap.to(petals.querySelectorAll('.petal'), {
+					opacity: () => 0.85,
+					y: () => window.innerHeight * 0.55 + Math.random() * 180,
+					x: () => -80 + Math.random() * 160,
+					rotate: () => -220 + Math.random() * 440,
+					duration: () => 2.5 + Math.random() * 1.8,
+					ease: 'power1.in',
+					stagger: 0.04,
+				});
+			};
+
+			const openLetter = (trigger) => {
+				if (!canOpen(trigger) || !modal || !paper || !content) return;
+				const templateId = trigger.dataset.template;
+				const template = templateId ? document.querySelector(`#${templateId}`) : null;
+				const day = Number(trigger.dataset.day);
+
+				lastTrigger = trigger;
+				content.innerHTML = template ? template.innerHTML : genericLetter(day);
+				content.querySelector('.letter-heading')?.setAttribute('id', 'letter-title');
+				modal.classList.add('is-open');
+				modal.setAttribute('aria-hidden', 'false');
+				document.body.style.overflow = 'hidden';
+
+				if (reduceMotion) {
+					gsap.set(modal, { opacity: 1 });
+					gsap.set(paper, { y: 0, scale: 1 });
+				} else {
+					const state = Flip.getState(trigger);
+					trigger.classList.add('is-opening');
+					gsap.set(modal, { opacity: 1 });
+					gsap.set(paper, { y: 34, scale: 0.95, opacity: 0 });
+					Flip.from(state, { duration: 0.7, ease: 'power3.out', absolute: true });
+					gsap
+						.timeline()
+						.to(paper, { y: 0, scale: 1, opacity: 1, duration: 0.72, ease: 'power4.out' })
+						.fromTo(
+							paper.querySelectorAll('.letter-date, .letter-heading, .letter-rule, .letter-copy, .letter-signoff, .playlist, .mission-card'),
+							{ y: 18, opacity: 0 },
+							{ y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+							'-=0.36'
+						);
+					makePetals();
+				}
+				window.setTimeout(() => modal.querySelector('.modal-close')?.focus(), 80);
+			};
+
+			const closeLetter = () => {
+				if (!modal || !modal.classList.contains('is-open')) return;
+				const complete = () => {
+					modal.classList.remove('is-open');
+					modal.setAttribute('aria-hidden', 'true');
+					gsap.set(modal, { opacity: 0 });
+					document.body.style.overflow = '';
+					lastTrigger?.classList.remove('is-opening');
+					lastTrigger?.focus();
+				};
+				if (reduceMotion) {
+					complete();
+					return;
+				}
+				gsap
+					.timeline({ onComplete: complete })
+					.to(paper, { y: 20, scale: 0.97, opacity: 0, duration: 0.34, ease: 'power2.in' })
+					.to(modal, { opacity: 0, duration: 0.25, ease: 'power1.in' }, '-=0.1');
+			};
+
+			gridCards.forEach((card) => {
+				card.addEventListener('pointermove', (event) => {
+					if (card.disabled) return;
+					const bounds = card.getBoundingClientRect();
+					card.style.setProperty('--mouse-x', `${event.clientX - bounds.left}px`);
+					card.style.setProperty('--mouse-y', `${event.clientY - bounds.top}px`);
+				});
+
+				card.addEventListener('click', () => {
+					if (card.disabled) {
+						const day = card.dataset.day;
+						if (calendarMessage)
+							calendarMessage.textContent = `Esta carta será tuya el ${day} de diciembre. La espera también es parte de la magia.`;
+						return;
+					}
+					openLetter(card);
+				});
+			});
+
+			document.querySelectorAll('[data-close-modal]').forEach((element) => element.addEventListener('click', closeLetter));
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') closeLetter();
+				if (!intro?.hidden && !introOpening && ['ArrowDown', 'PageDown', ' '].includes(event.key)) {
+					event.preventDefault();
+					advanceIntroScroll(180);
+				}
+			});
+			introSkip?.addEventListener('click', openPortal);
+			introEnvelope?.addEventListener('click', openPortal);
+			intro?.addEventListener(
+				'wheel',
+				(event) => {
+					if (event.deltaY <= 0 || introOpening) return;
+					event.preventDefault();
+					advanceIntroScroll(event.deltaY);
+				},
+				{ passive: false }
+			);
+
+			let touchY = null;
+			intro?.addEventListener(
+				'touchstart',
+				(event) => {
+					touchY = event.touches[0]?.clientY ?? null;
+				},
+				{ passive: true }
+			);
+			intro?.addEventListener(
+				'touchmove',
+				(event) => {
+					const nextTouchY = event.touches[0]?.clientY;
+					if (touchY === null || nextTouchY === undefined || introOpening) return;
+					const travel = touchY - nextTouchY;
+					if (travel > 0) {
+						event.preventDefault();
+						advanceIntroScroll(travel * 1.8);
+						touchY = nextTouchY;
+					}
+				},
+				{ passive: false }
+			);
+
+			updateCardAvailability();
+			playIntro();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,20 @@
+---
+import { letters } from './letters';
+
+const YEAR = 2026;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+{letters.map((letter) => (
+	<button
+		type='button'
+		class='advent-card flex flex-col'
+		data-day={letter.day}
+		data-unlock-date={`${YEAR}-12-${pad(letter.day)}`}
+		data-template={`letter-${letter.day}`}
+		disabled>
+		<span class='advent-card__day'>{letter.day}</span>
+		{letter.tag && <span class='advent-card__teaser'>{letter.tag}</span>}
+		<span class='card-status'>Bloqueado</span>
+	</button>
+))}
